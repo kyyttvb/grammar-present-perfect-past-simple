@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Present Perfect vs. Past Simple — Interactive Lesson</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom soft colorful gradient background & glassmorphism utilities */
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 45%, #ffedd5 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* Ambient floating gradient blobs */
+        .blob-1 {
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.35) 0%, rgba(167, 139, 250, 0) 70%);
+        }
+        .blob-2 {
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.35) 0%, rgba(56, 189, 248, 0) 70%);
+        }
+        .blob-3 {
+            background: radial-gradient(circle, rgba(251, 146, 60, 0.25) 0%, rgba(251, 146, 60, 0) 70%);
+        }
+
+        /* Slide transition animations */
+        .slide {
+            display: none;
+            animation: slideFadeIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Subtle custom scrollbar for small viewports if needed */
+        .slide-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .slide-scroll::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.4);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen w-full flex flex-col items-center justify-between p-3 sm:p-6 text-slate-800 relative selection:bg-violet-200 selection:text-violet-900">
+
+    <!-- Soft Ambient Background Orbs -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="blob-1 absolute -top-24 -left-24 w-96 h-96 rounded-full blur-2xl"></div>
+        <div class="blob-2 absolute top-1/3 -right-24 w-96 h-96 rounded-full blur-2xl"></div>
+        <div class="blob-3 absolute -bottom-24 left-1/3 w-96 h-96 rounded-full blur-2xl"></div>
+    </div>
+
+    <!-- Top Header & Progress Bar -->
+    <header class="w-full max-w-5xl flex flex-col gap-2.5 z-10">
+        <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-gradient-to-tr from-sky-500 to-violet-500 text-white font-display font-bold text-xs shadow-sm">
+                    EN
+                </span>
+                <span class="text-xs sm:text-sm font-semibold tracking-tight text-slate-600">
+                    Grammar Essentials <span class="text-slate-400 font-normal hidden sm:inline">• A1–A2 Beginner Guide</span>
+                </span>
+            </div>
+
+            <!-- Interactive Progress Dots -->
+            <div id="dotsContainer" class="hidden md:flex items-center gap-1.5" aria-label="Slide navigation dots">
+                <!-- Dots generated dynamically via JS -->
+            </div>
+
+            <div class="flex items-center gap-2 bg-white/70 backdrop-blur-md px-3 py-1 rounded-full border border-white/80 shadow-sm">
+                <span class="text-xs font-bold text-slate-700" id="slideCounter">1 / 9</span>
+            </div>
+        </div>
+
+        <!-- Smooth Progress Bar -->
+        <div class="w-full h-1.5 bg-white/60 rounded-full overflow-hidden backdrop-blur-sm">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-sky-400 via-violet-500 to-amber-400 transition-all duration-500 ease-out rounded-full" style="width: 11.11%"></div>
+        </div>
+    </header>
+
+    <!-- Main Presentation Stage (Glassmorphic Card) -->
+    <main class="w-full max-w-5xl flex-1 my-3 sm:my-4 bg-white/80 backdrop-blur-xl border border-white/90 rounded-3xl shadow-[0_20px_50px_-15px_rgba(30,41,59,0.08)] flex flex-col justify-center p-5 sm:p-8 md:p-10 relative overflow-hidden">
+
+        <!-- =========================================================
+             SLIDE 1: TITLE SLIDE
+        ========================================================== -->
+        <section class="slide active flex-col items-center justify-center text-center max-w-3xl mx-auto py-4" data-slide="0">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-sky-100 to-violet-100 border border-white text-violet-700 text-xs sm:text-sm font-semibold mb-6 shadow-sm">
+                <span>✨</span> English Grammar Made Simple
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight mb-5">
+                <span class="bg-gradient-to-r from-violet-600 to-fuchsia-600 bg-clip-text text-transparent">Present Perfect</span>
+                <span class="block sm:inline text-slate-400 font-light mx-1">vs.</span>
+                <span class="bg-gradient-to-r from-sky-600 to-cyan-600 bg-clip-text text-transparent">Past Simple</span>
+            </h1>
+
+            <p class="text-base sm:text-xl text-slate-600 max-w-xl leading-relaxed mb-8 font-normal">
+                Past actions with a <strong class="text-sky-700 font-semibold">finished time</strong>
+                <span class="mx-1 text-slate-400">vs.</span>
+                Past actions with a <strong class="text-violet-700 font-semibold">result now</strong>.
+            </p>
+
+            <!-- Quick Visual Badges -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-9">
+                <div class="flex items-center gap-2 px-4 py-2 rounded-2xl bg-sky-50/90 border border-sky-100 text-sky-800 text-xs sm:text-sm font-medium">
+                    <span>📅</span> Finished Time (When?)
+                </div>
+                <div class="flex items-center gap-2 px-4 py-2 rounded-2xl bg-violet-50/90 border border-violet-100 text-violet-800 text-xs sm:text-sm font-medium">
+                    <span>⚡</span> Connection to Now (Result!)
+                </div>
+            </div>
+
+            <button onclick="nextSlide()" class="group inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 via-violet-500 to-fuchsia-500 text-white font-display font-bold text-base sm:text-lg shadow-lg shadow-violet-500/25 hover:shadow-xl hover:shadow-violet-500/35 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer">
+                <span>Start Lesson</span>
+                <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+            </button>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 2: THE CORE IDEA (THE BIG DIFFERENCE)
+        ========================================================== -->
+        <section class="slide flex-col justify-center w-full slide-scroll overflow-y-auto" data-slide="1">
+            <div class="text-center mb-6 sm:mb-8">
+                <span class="text-xs font-bold uppercase tracking-wider text-violet-600 bg-violet-100/80 px-3 py-1 rounded-full">Step 1 • The Big Picture</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 mt-2">The Core Idea: Why Do We Have Both?</h2>
+                <p class="text-sm sm:text-base text-slate-500 mt-1">Both talk about the past, but they focus on <strong>different things</strong>.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                <!-- Past Simple Card -->
+                <div class="rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-sky-50 to-cyan-50/70 border border-sky-200/80 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3.5 py-1 rounded-full bg-sky-500 text-white text-xs font-bold tracking-wide uppercase">Past Simple</span>
+                            <span class="text-2xl">📅</span>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mb-2">Focus on WHEN</h3>
+                        <p class="text-sm sm:text-base text-slate-600 mb-5">
+                            The action is <strong>100% finished</strong> in the past. We know or ask <strong>when</strong> it happened.
+                        </p>
+                    </div>
+
+                    <div class="bg-white/90 rounded-2xl p-4 sm:p-5 border border-sky-100 shadow-xs">
+                        <p class="text-base sm:text-lg font-semibold text-slate-800 mb-1.5">
+                            "Yesterday, I <span class="text-sky-600 underline decoration-sky-300 decoration-2 underline-offset-4">lost</span> my keys."
+                        </p>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm text-sky-700 bg-sky-50 px-3 py-2 rounded-xl mt-3">
+                            <span>💡</span>
+                            <span>Story about <strong>yesterday</strong>. Maybe I found them later!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Present Perfect Card -->
+                <div class="rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-violet-50 to-fuchsia-50/70 border border-violet-200/80 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3.5 py-1 rounded-full bg-violet-600 text-white text-xs font-bold tracking-wide uppercase">Present Perfect</span>
+                            <span class="text-2xl">🔑</span>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mb-2">Focus on NOW (Result)</h3>
+                        <p class="text-sm sm:text-base text-slate-600 mb-5">
+                            The action happened in the past, and we see the <strong>result right now</strong>. Time is not important.
+                        </p>
+                    </div>
+
+                    <div class="bg-white/90 rounded-2xl p-4 sm:p-5 border border-violet-100 shadow-xs">
+                        <p class="text-base sm:text-lg font-semibold text-slate-800 mb-1.5">
+                            "I <span class="text-violet-600 underline decoration-violet-300 decoration-2 underline-offset-4">have lost</span> my keys!"
+                        </p>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm text-violet-700 bg-violet-50 px-3 py-2 rounded-xl mt-3">
+                            <span>🚪</span>
+                            <span>Result <strong>NOW</strong>: I don't have my keys. I cannot open the door!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 3: PAST SIMPLE — QUICK REVIEW
+        ========================================================== -->
+        <section class="slide flex-col justify-center w-full slide-scroll overflow-y-auto" data-slide="2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 sm:mb-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-600 bg-sky-100 px-3 py-1 rounded-full">Step 2 • Quick Review</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Past Simple: Finished Time</h2>
+                </div>
+                <div class="text-xs sm:text-sm font-medium text-sky-800 bg-sky-50 border border-sky-200 px-4 py-2 rounded-2xl">
+                    🕒 Used with: <strong>yesterday, last week, in 2020, 2 hours ago</strong>
+                </div>
+            </div>
+
+            <!-- Formula Bar -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-6">
+                <div class="rounded-2xl p-4 bg-emerald-50/80 border border-emerald-200">
+                    <div class="text-xs font-bold text-emerald-700 uppercase mb-1">➕ Positive (+)</div>
+                    <div class="font-display font-bold text-slate-800 text-sm sm:text-base">Subject + <span class="text-sky-600">V2 / -ed</span></div>
+                    <p class="text-xs text-slate-500 mt-1">Same form for all subjects!</p>
+                </div>
+                <div class="rounded-2xl p-4 bg-rose-50/80 border border-rose-200">
+                    <div class="text-xs font-bold text-rose-700 uppercase mb-1">➖ Negative (-)</div>
+                    <div class="font-display font-bold text-slate-800 text-sm sm:text-base">Subject + <span class="text-rose-600">didn't + V1</span></div>
+                    <p class="text-xs text-slate-500 mt-1">Back to base verb (V1)!</p>
+                </div>
+                <div class="rounded-2xl p-4 bg-amber-50/80 border border-amber-200">
+                    <div class="text-xs font-bold text-amber-700 uppercase mb-1">❓ Question (?)</div>
+                    <div class="font-display font-bold text-slate-800 text-sm sm:text-base"><span class="text-amber-600">Did</span> + Subject + <span class="text-amber-600">V1</span>?</div>
+                    <p class="text-xs text-slate-500 mt-1">Use "Did" at the start.</p>
+                </div>
+            </div>
+
+            <!-- Clear Examples -->
+            <div class="rounded-3xl bg-gradient-to-r from-sky-50/90 to-slate-50 border border-sky-100 p-5 sm:p-6">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Simple Examples</h3>
+                <div class="space-y-3 text-sm sm:text-base">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-2xl border border-slate-100">
+                        <span>➕ She <strong class="text-sky-600">watched</strong> a movie <span class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded-lg text-xs font-semibold">last night</span>.</span>
+                        <span class="text-xs text-slate-400">Regular verb (-ed)</span>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-2xl border border-slate-100">
+                        <span>➖ We <strong class="text-rose-600">didn't go</strong> to school <span class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded-lg text-xs font-semibold">yesterday</span>.</span>
+                        <span class="text-xs text-slate-400">didn't + V1</span>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-2xl border border-slate-100">
+                        <span>❓ <strong class="text-amber-600">Did</strong> you <strong class="text-amber-600">buy</strong> that phone <span class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded-lg text-xs font-semibold">in 2023</span>?</span>
+                        <span class="text-xs text-slate-400">Did + V1</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 4: PRESENT PERFECT — HOW TO MAKE IT
+        ========================================================== -->
+        <section class="slide flex-col justify-center w-full slide-scroll overflow-y-auto" data-slide="3">
+            <div class="text-center mb-5 sm:mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-violet-600 bg-violet-100 px-3 py-1 rounded-full">Step 3 • Grammar Formula</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Present Perfect: How to Make It</h2>
+            </div>
+
+            <!-- Main Hero Formula -->
+            <div class="rounded-3xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white p-5 sm:p-6 text-center shadow-md mb-5">
+                <div class="text-xs uppercase tracking-widest text-violet-200 font-semibold mb-1">Golden Formula (+)</div>
+                <div class="font-display text-xl sm:text-3xl font-extrabold tracking-tight">
+                    Subject + <span class="bg-white/20 px-3 py-1 rounded-xl">have / has</span> + <span class="bg-amber-300 text-slate-900 px-3 py-1 rounded-xl">V3</span>
+                </div>
+                <p class="text-xs sm:text-sm text-violet-100 mt-2">V3 = Past Participle (3rd column of verbs, or <strong>-ed</strong> for regular verbs)</p>
+            </div>
+
+            <!-- HAVE vs HAS Split -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                <div class="rounded-2xl p-4 sm:p-5 bg-violet-50 border border-violet-200 flex items-center justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-violet-500 uppercase">Plural + I / You</div>
+                        <div class="font-display text-lg sm:text-xl font-bold text-slate-800 mt-0.5">I / You / We / They</div>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Example: <strong>We have finished</strong>.</p>
+                    </div>
+                    <div class="px-4 py-2 rounded-2xl bg-violet-600 text-white font-display font-extrabold text-lg sm:text-xl shadow-sm">
+                        HAVE
+                    </div>
+                </div>
+
+                <div class="rounded-2xl p-4 sm:p-5 bg-fuchsia-50 border border-fuchsia-200 flex items-center justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-fuchsia-500 uppercase">Singular (3rd Person)</div>
+                        <div class="font-display text-lg sm:text-xl font-bold text-slate-800 mt-0.5">He / She / It</div>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Example: <strong>She has finished</strong>.</p>
+                    </div>
+                    <div class="px-4 py-2 rounded-2xl bg-fuchsia-600 text-white font-display font-extrabold text-lg sm:text-xl shadow-sm">
+                        HAS
+                    </div>
+                </div>
+            </div>
+
+            <!-- Negative & Question Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="rounded-2xl p-4 bg-white border border-slate-200/90 shadow-xs">
+                    <span class="text-xs font-bold text-rose-600 uppercase">➖ Negative (-)</span>
+                    <p class="font-display font-bold text-slate-800 text-sm sm:text-base mt-1">Subject + <span class="text-rose-600">haven't / hasn't</span> + V3</p>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 italic">"He <strong>hasn't eaten</strong> lunch yet."</p>
+                </div>
+                <div class="rounded-2xl p-4 bg-white border border-slate-200/90 shadow-xs">
+                    <span class="text-xs font-bold text-amber-600 uppercase">❓ Question (?)</span>
+                    <p class="font-display font-bold text-slate-800 text-sm sm:text-base mt-1"><span class="text-amber-600">Have / Has</span> + Subject + V3?</p>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 italic">"<strong>Have</strong> you <strong>seen</strong> this film?"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 5: VERB FORMS (V1 -> V2 -> V3)
+        ========================================================== -->
+        <section class="slide flex-col justify-center w-full slide-scroll overflow-y-auto" data-slide="4">
+            <div class="text-center mb-4 sm:mb-5">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Step 4 • Verb Forms</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Meet V3 (Past Participle)</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Regular verbs stay easy (<strong>-ed</strong>). Irregular verbs change!</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-gradient-to-r from-slate-100 to-slate-50 text-slate-600 border-b border-slate-200">
+                            <th class="py-2.5 px-3 sm:px-5 font-bold">Type</th>
+                            <th class="py-2.5 px-3 sm:px-5 font-bold">V1 (Base)</th>
+                            <th class="py-2.5 px-3 sm:px-5 font-bold text-sky-700">V2 (Past Simple)</th>
+                            <th class="py-2.5 px-3 sm:px-5 font-bold text-violet-700">V3 (Present Perfect)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr class="hover:bg-slate-50/80">
+                            <td class="py-2 px-3 sm:px-5"><span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-semibold">Regular</span></td>
+                            <td class="py-2 px-3 sm:px-5 font-medium">clean</td>
+                            <td class="py-2 px-3 sm:px-5 text-sky-700 font-semibold">cleaned</td>
+                            <td class="py-2 px-3 sm:px-5 text-violet-700 font-bold">cleaned</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/80">
+                            <td class="py-2 px-3 sm:px-5"><span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-semibold">Regular</span></td>
+                            <td class="py-2 px-3 sm:px-5 font-medium">visit</td>
+                            <td class="py-2 px-3 sm:px-5 text-sky-700 font-semibold">visited</td>
+                            <td class="py-2 px-3 sm:px-5 text-violet-700 font-bold">visited</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/80 bg-amber-50/20">
+                            <td class="py-2 px-3 sm:px-5"><span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-semibold">Irregular</span></td>
+                            <td class="py-2 px-3 sm:px-5 font-medium">eat</td>
+                            <td class="py-2 px-3 sm:px-5 text-sky-700 font-semibold">ate</td>
+                            <td class="py-2 px-3 sm:px-5 text-violet-700 font-bold">eaten</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/80 bg-amber-50/20">
+                            <td class="py-2 px-3 sm:px-5"><span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-semibold">Irregular</span></td>
+                            <td class="py-2 px-3 sm:px-5 font-medium">see</td>
+                            <td class="py-2 px-3 sm:px-5 text-sky-700 font-semibold">saw</td>
+                            <td class="py-2 px-3 sm:px-5 text-violet-700 font-bold">seen</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/80 bg-amber-50/20">
+                            <td class="py-2 px-3 sm:px-5"><span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-semibold">Irregular</span></td>
+                            <td class="py-2 px-3 sm:px-5 font-medium">buy</td>
+                            <td class="py-2 px-3 sm:px-5 text-sky-700 font-semibold">bought</td>
+                            <td class="py-2 px-3 sm:px-5 text-violet-700 font-bold">bought</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/80 bg-amber-50/20">
+                            <td class="py-2 px-3 sm:px-5"><span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-semibold">Irregular</span></td>
+                            <td class="py-2 px-3 sm:px-5 font-medium">go</td>
+                            <td class="py-2 px-3 sm:px-5 text-sky-700 font-semibold">went</td>
+                            <td class="py-2 px-3 sm:px-5 text-violet-700 font-bold">gone / been</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/80 bg-amber-50/20">
+                            <td class="py-2 px-3 sm:px-5"><span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-semibold">Irregular</span></td>
+                            <td class="py-2 px-3 sm:px-5 font-medium">do</td>
+                            <td class="py-2 px-3 sm:px-5 text-sky-700 font-semibold">did</td>
+                            <td class="py-2 px-3 sm:px-5 text-violet-700 font-bold">done</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 6: WHEN TO USE PRESENT PERFECT (3 EASY RULES)
+        ========================================================== -->
+        <section class="slide flex-col justify-center w-full slide-scroll overflow-y-auto" data-slide="5">
+            <div class="text-center mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-violet-600 bg-violet-100 px-3 py-1 rounded-full">Step 5 • 3 Golden Rules</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-2">When to Use Present Perfect?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+                <!-- Rule 1 -->
+                <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-b from-violet-50 to-white border border-violet-200/80 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-violet-600 text-white font-display font-bold text-lg flex items-center justify-center mb-4 shadow-sm">
+                            1
+                        </div>
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 mb-2">Result Now ⚡</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            Something happened in the past, and we see the result <strong>right now</strong>.
+                        </p>
+                    </div>
+                    <div class="bg-violet-100/70 rounded-2xl p-3.5 text-xs sm:text-sm">
+                        <p class="font-semibold text-slate-800">"She <span class="text-violet-700">has broken</span> her phone."</p>
+                        <p class="text-violet-800 mt-1">👉 Result: The screen is broken now!</p>
+                    </div>
+                </div>
+
+                <!-- Rule 2 -->
+                <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-b from-amber-50 to-white border border-amber-200/80 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-amber-500 text-white font-display font-bold text-lg flex items-center justify-center mb-4 shadow-sm">
+                            2
+                        </div>
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 mb-2">Life Experience 🌍</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            Things you did (or never did) in your life <strong>up to now</strong>. No exact date!
+                        </p>
+                    </div>
+                    <div class="bg-amber-100/70 rounded-2xl p-3.5 text-xs sm:text-sm">
+                        <p class="font-semibold text-slate-800">"I <span class="text-amber-700">have been</span> to London."</p>
+                        <p class="text-amber-900 mt-1">👉 Experience: In my life (when doesn't matter).</p>
+                    </div>
+                </div>
+
+                <!-- Rule 3 -->
+                <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-b from-emerald-50 to-white border border-emerald-200/80 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-500 text-white font-display font-bold text-lg flex items-center justify-center mb-4 shadow-sm">
+                            3
+                        </div>
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 mb-2">Unfinished Time ☕</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            Time periods that are <strong>not finished yet</strong> (today, this week, this year).
+                        </p>
+                    </div>
+                    <div class="bg-emerald-100/70 rounded-2xl p-3.5 text-xs sm:text-sm">
+                        <p class="font-semibold text-slate-800">"I <span class="text-emerald-700">have drunk</span> 2 coffees today."</p>
+                        <p class="text-emerald-900 mt-1">👉 Today is still happening! Maybe I'll drink more.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 7: TIME WORDS (CLUE WORDS!)
+        ========================================================== -->
+        <section class="slide flex-col justify-center w-full slide-scroll overflow-y-auto" data-slide="6">
+            <div class="text-center mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-600 bg-fuchsia-100 px-3 py-1 rounded-full">Step 6 • Secret Hack</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Time Words (Your Best Clues!)</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Look at the time word in the sentence to choose the right tense fast.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                <!-- Past Simple Clue Words -->
+                <div class="rounded-3xl p-6 bg-gradient-to-br from-sky-50 to-blue-50/70 border border-sky-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-10 h-10 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-lg shadow-xs">📅</span>
+                        <div>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-sky-950">Past Simple Clues</h3>
+                            <p class="text-xs text-sky-700 font-medium">Answers the question: <strong>"WHEN?"</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white border border-sky-200 text-sky-800 font-semibold text-xs sm:text-sm shadow-2xs">yesterday</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white border border-sky-200 text-sky-800 font-semibold text-xs sm:text-sm shadow-2xs">last night / week / year</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white border border-sky-200 text-sky-800 font-semibold text-xs sm:text-sm shadow-2xs">... ago (2 days ago)</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white border border-sky-200 text-sky-800 font-semibold text-xs sm:text-sm shadow-2xs">in 2022 / in May</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white border border-sky-200 text-sky-800 font-semibold text-xs sm:text-sm shadow-2xs">when I was a child</span>
+                    </div>
+
+                    <div class="text-xs sm:text-sm text-sky-900 bg-sky-100/70 p-3.5 rounded-2xl">
+                        ✅ "I visited Rome <strong>two years ago</strong>."
+                    </div>
+                </div>
+
+                <!-- Present Perfect Clue Words -->
+                <div class="rounded-3xl p-6 bg-gradient-to-br from-violet-50 to-fuchsia-50/70 border border-violet-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-10 h-10 rounded-2xl bg-violet-600 text-white flex items-center justify-center text-lg shadow-xs">✨</span>
+                        <div>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-violet-950">Present Perfect Clues</h3>
+                            <p class="text-xs text-violet-700 font-medium"><strong>NO exact time</strong> / Unfinished time</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white border border-violet-200 text-violet-800 font-semibold text-xs sm:text-sm shadow-2xs">ever / never</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white border border-violet-200 text-violet-800 font-semibold text-xs sm:text-sm shadow-2xs">just (a moment ago)</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white border border-violet-200 text-violet-800 font-semibold text-xs sm:text-sm shadow-2xs">already</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white border border-violet-200 text-violet-800 font-semibold text-xs sm:text-sm shadow-2xs">yet (? / -)</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white border border-violet-200 text-violet-800 font-semibold text-xs sm:text-sm shadow-2xs">today / this week</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white border border-violet-200 text-violet-800 font-semibold text-xs sm:text-sm shadow-2xs">for / since</span>
+                    </div>
+
+                    <div class="text-xs sm:text-sm text-violet-900 bg-violet-100/70 p-3.5 rounded-2xl">
+                        ✅ "I have <strong>never</strong> visited Rome."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 8: SIDE-BY-SIDE COMPARISON (SPOT THE DIFFERENCE)
+        ========================================================== -->
+        <section class="slide flex-col justify-center w-full slide-scroll overflow-y-auto" data-slide="7">
+            <div class="text-center mb-5 sm:mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full">Step 7 • Compare</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Spot the Difference</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">See how changing the tense changes the meaning.</p>
+            </div>
+
+            <div class="space-y-3.5 sm:space-y-4">
+                <!-- Pair 1 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80">
+                    <div class="bg-white p-3.5 rounded-xl border-l-4 border-sky-500 shadow-2xs">
+                        <div class="text-[11px] font-bold text-sky-600 uppercase">Past Simple</div>
+                        <p class="font-semibold text-slate-800 text-sm sm:text-base mt-0.5">"I <span class="text-sky-600">lived</span> in Paris in 2021."</p>
+                        <p class="text-xs text-slate-500 mt-1">❌ I don't live in Paris now. It is finished.</p>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border-l-4 border-violet-600 shadow-2xs">
+                        <div class="text-[11px] font-bold text-violet-600 uppercase">Present Perfect</div>
+                        <p class="font-semibold text-slate-800 text-sm sm:text-base mt-0.5">"I <span class="text-violet-600">have lived</span> in Paris for 3 years."</p>
+                        <p class="text-xs text-slate-500 mt-1">✅ I STILL live in Paris now!</p>
+                    </div>
+                </div>
+
+                <!-- Pair 2 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80">
+                    <div class="bg-white p-3.5 rounded-xl border-l-4 border-sky-500 shadow-2xs">
+                        <div class="text-[11px] font-bold text-sky-600 uppercase">Past Simple</div>
+                        <p class="font-semibold text-slate-800 text-sm sm:text-base mt-0.5">"He <span class="text-sky-600">ate</span> pizza yesterday."</p>
+                        <p class="text-xs text-slate-500 mt-1">📅 Telling a fact about yesterday.</p>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border-l-4 border-violet-600 shadow-2xs">
+                        <div class="text-[11px] font-bold text-violet-600 uppercase">Present Perfect</div>
+                        <p class="font-semibold text-slate-800 text-sm sm:text-base mt-0.5">"He <span class="text-violet-600">has already eaten</span> pizza."</p>
+                        <p class="text-xs text-slate-500 mt-1">🍕 Result now: He is not hungry now!</p>
+                    </div>
+                </div>
+
+                <!-- Pair 3 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80">
+                    <div class="bg-white p-3.5 rounded-xl border-l-4 border-sky-500 shadow-2xs">
+                        <div class="text-[11px] font-bold text-sky-600 uppercase">Past Simple</div>
+                        <p class="font-semibold text-slate-800 text-sm sm:text-base mt-0.5">"<span class="text-sky-600">Did</span> you <span class="text-sky-600">see</span> Anna last week?"</p>
+                        <p class="text-xs text-slate-500 mt-1">🕒 Last week is finished.</p>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border-l-4 border-violet-600 shadow-2xs">
+                        <div class="text-[11px] font-bold text-violet-600 uppercase">Present Perfect</div>
+                        <p class="font-semibold text-slate-800 text-sm sm:text-base mt-0.5">"<span class="text-violet-600">Have</span> you <span class="text-violet-600">seen</span> Anna today?"</p>
+                        <p class="text-xs text-slate-500 mt-1">☀️ Today is not finished yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 9: MINI INTERACTIVE CHECK (QUICK QUIZ)
+        ========================================================== -->
+        <section class="slide flex-col justify-center w-full slide-scroll overflow-y-auto" data-slide="8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 sm:mb-5">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-violet-600 bg-violet-100 px-3 py-1 rounded-full">Step 8 • Practice</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5">Quick Check: Test Yourself!</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="quizScoreBadge" class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold">
+                        Score: 0 / 4
+                    </span>
+                    <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-600 transition cursor-pointer">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <div id="quizContainer" class="space-y-3">
+                <!-- Quiz items populated via JS for clean interactivity -->
+            </div>
+
+            <!-- Celebration Banner when all 4 answered -->
+            <div id="quizSummary" class="hidden mt-4 p-4 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 text-center">
+                <p class="font-display font-bold text-emerald-900 text-sm sm:text-base" id="quizSummaryText"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation Controls -->
+    <footer class="w-full max-w-5xl flex items-center justify-between gap-4 z-10 px-1">
+        <button id="prevBtn" onclick="prevSlide()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/80 hover:bg-white backdrop-blur-md border border-white text-slate-700 font-semibold text-sm shadow-sm disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+            </svg>
+            <span>Previous</span>
+        </button>
+
+        <span class="text-xs text-slate-500 hidden sm:inline font-medium">
+            Tip: Use <kbd class="px-2 py-0.5 bg-white/80 border border-slate-200 rounded-md text-slate-700 font-sans">←</kbd> and <kbd class="px-2 py-0.5 bg-white/80 border border-slate-200 rounded-md text-slate-700 font-sans">→</kbd> arrow keys
+        </span>
+
+        <button id="nextBtn" onclick="nextSlide()" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-md disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
+            <span id="nextBtnText">Next</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+            </svg>
+        </button>
+    </footer>
+
+    <!-- Interactive Logic -->
+    <script>
+        // ==========================================
+        // SLIDE NAVIGATION STATE & LOGIC
+        // ==========================================
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const slideCounter = document.getElementById('slideCounter');
+        const progressBar = document.getElementById('progressBar');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const nextBtnText = document.getElementById('nextBtnText');
+        const dotsContainer = document.getElementById('dotsContainer');
+
+        // Build clickable navigation dots
+        function initDots() {
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+                dot.className = 'h-2 rounded-full transition-all duration-300 cursor-pointer ' +
+                    (i === currentSlide ? 'w-6 bg-violet-600' : 'w-2 bg-slate-300 hover:bg-slate-400');
+                dot.onclick = () => goToSlide(i);
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function updateUI() {
+            // Toggle active slide
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            // Update counter & progress bar
+            slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+            const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+
+            // Update buttons
+            prevBtn.disabled = currentSlide === 0;
+            if (currentSlide === totalSlides - 1) {
+                nextBtnText.textContent = 'Finish';
+                nextBtn.disabled = true;
+            } else {
+                nextBtnText.textContent = 'Next';
+                nextBtn.disabled = false;
+            }
+
+            // Update dots
+            const dots = dotsContainer.children;
+            for (let i = 0; i < dots.length; i++) {
+                dots[i].className = 'h-2 rounded-full transition-all duration-300 cursor-pointer ' +
+                    (i === currentSlide ? 'w-6 bg-violet-600' : 'w-2 bg-slate-300 hover:bg-slate-400');
+            }
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentSlide = index;
+                updateUI();
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateUI();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateUI();
+            }
+        }
+
+        // Keyboard Arrow Support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Touch Swipe Support for Mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const swipeDistance = touchEndX - touchStartX;
+            if (Math.abs(swipeDistance) > 60) {
+                if (swipeDistance < 0) nextSlide();
+                else prevSlide();
+            }
+        }, { passive: true });
+
+        // ==========================================
+        // INTERACTIVE QUIZ DATA & LOGIC (SLIDE 9)
+        // ==========================================
+        const quizQuestions = [
+            {
+                id: 0,
+                sentenceBefore: '1. I ',
+                sentenceAfter: ' my homework yesterday.',
+                options: ['finished', 'have finished'],
+                correctIndex: 0,
+                explanation: '"Yesterday" is a finished time -> use Past Simple (finished).'
+            },
+            {
+                id: 1,
+                sentenceBefore: '2. Look! Someone ',
+                sentenceAfter: ' the window!',
+                options: ['broke', 'has broken'],
+                correctIndex: 1,
+                explanation: 'Result NOW ("Look!") -> use Present Perfect (has broken).'
+            },
+            {
+                id: 2,
+                sentenceBefore: '3. ',
+                sentenceAfter: ' you ever eaten sushi?',
+                options: ['Did', 'Have'],
+                correctIndex: 1,
+                explanation: '"Ever" asks about life experience -> use Present Perfect (Have).'
+            },
+            {
+                id: 3,
+                sentenceBefore: '4. We ',
+                sentenceAfter: ' to Spain two years ago.',
+                options: ['went', 'have gone'],
+                correctIndex: 0,
+                explanation: '"Two years ago" tells us WHEN -> use Past Simple (went).'
+            }
+        ];
+
+        let userAnswers = {};
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+
+            quizQuestions.forEach((q) => {
+                const answered = userAnswers[q.id] !== undefined;
+                const selectedIdx = userAnswers[q.id];
+                const isCorrect = selectedIdx === q.correctIndex;
+
+                const card = document.createElement('div');
+                card.className = 'p-3.5 sm:p-4 rounded-2xl border transition-all ' +
+                    (!answered
+                        ? 'bg-white border-slate-200/90 shadow-2xs'
+                        : isCorrect
+                            ? 'bg-emerald-50/70 border-emerald-200'
+                            : 'bg-rose-50/70 border-rose-200');
+
+                const topRow = document.createElement('div');
+                topRow.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2.5';
+
+                // Sentence text
+                const sentenceEl = document.createElement('div');
+                sentenceEl.className = 'text-sm sm:text-base font-medium text-slate-800';
+                sentenceEl.innerHTML = `${q.sentenceBefore}<span class="inline-block min-w-[85px] text-center border-b-2 border-dashed border-slate-400 px-2 font-bold ${
+                    answered ? (isCorrect ? 'text-emerald-700 border-emerald-500' : 'text-rose-700 border-rose-500') : 'text-violet-600'
+                }">${answered ? q.options[selectedIdx] : '___'}</span>${q.sentenceAfter}`;
+
+                // Buttons group
+                const btnGroup = document.createElement('div');
+                btnGroup.className = 'flex items-center gap-2 shrink-0';
+
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.textContent = opt;
+                    btn.disabled = answered;
+
+                    let btnClass = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer ';
+                    if (!answered) {
+                        btnClass += 'bg-slate-50 hover:bg-violet-50 border-slate-200 hover:border-violet-300 text-slate-700';
+                    } else if (idx === q.correctIndex) {
+                        btnClass += 'bg-emerald-500 border-emerald-600 text-white shadow-2xs';
+                    } else if (idx === selectedIdx && !isCorrect) {
+                        btnClass += 'bg-rose-500 border-rose-600 text-white';
+                    } else {
+                        btnClass += 'bg-white/60 border-slate-200 text-slate-400';
+                    }
+
+                    btn.className = btnClass;
+                    btn.onclick = () => selectAnswer(q.id, idx);
+                    btnGroup.appendChild(btn);
+                });
+
+                topRow.appendChild(sentenceEl);
+                topRow.appendChild(btnGroup);
+                card.appendChild(topRow);
+
+                // Explanation feedback
+                if (answered) {
+                    const feedback = document.createElement('div');
+                    feedback.className = `mt-2 text-xs font-medium flex items-center gap-1.5 ${
+                        isCorrect ? 'text-emerald-800' : 'text-rose-800'
+                    }`;
+                    feedback.innerHTML = `<span>${isCorrect ? '✅ Great job!' : '💡 Not quite:'}</span> <span>${q.explanation}</span>`;
+                    card.appendChild(feedback);
+                }
+
+                container.appendChild(card);
+            });
+
+            updateQuizScore();
+        }
+
+        function selectAnswer(questionId, optionIndex) {
+            userAnswers[questionId] = optionIndex;
+            renderQuiz();
+        }
+
+        function updateQuizScore() {
+            const totalAnswered = Object.keys(userAnswers).length;
+            let score = 0;
+            quizQuestions.forEach((q) => {
+                if (userAnswers[q.id] === q.correctIndex) score++;
+            });
+
+            document.getElementById('quizScoreBadge').textContent = `Score: ${score} / ${quizQuestions.length}`;
+
+            const summary = document.getElementById('quizSummary');
+            const summaryText = document.getElementById('quizSummaryText');
+            if (totalAnswered === quizQuestions.length) {
+                summary.classList.remove('hidden');
+                if (score === 4) {
+                    summaryText.textContent = '🎉 Amazing! 4/4! You understand Present Perfect vs. Past Simple!';
+                } else {
+                    summaryText.textContent = `👏 Well done! You got ${score}/4. Read the tips above or click Reset to try again!`;
+                }
+            } else {
+                summary.classList.add('hidden');
+            }
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            renderQuiz();
+        }
+
+        // Initialize on load
+        window.onload = () => {
+            initDots();
+            updateUI();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
